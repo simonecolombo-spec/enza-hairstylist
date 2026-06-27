@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enza Hairstylist — Parrucchiere a Mortara (PV) · Centro Degradé Joelle</title>
+<meta name="description" content="Enza Hairstylist a Mortara (PV): Centro Degradé Joelle, colore sfumato naturale, acconciature da sposa e un team storico. 5.0★ su Google. Corso Giuseppe Mazzini 15.">
+<meta name="theme-color" content="#c98a4b">
+<!-- Progressive enhancement: il contenuto è visibile di default; le animazioni si attivano solo se c'è JS -->
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* Palette caramello/miele su crema */
+    --cream:#fbf6ef;
+    --cream-deep:#f4ead9;
+    --honey:#d8a35c;
+    --caramel:#c07b3a;
+    --caramel-deep:#9c5c26;
+    --cocoa:#4a3422;
+    --ink:#33271c;
+    --muted:#796453;
+    --line:rgba(156,92,38,.18);
+    --white:#fffdfa;
+
+    /* Accento freddo/profondo: petrolio-bosco, contrappunto al caramello caldo */
+    --accent:#22413c;
+    --accent-deep:#172e2a;
+    --accent-soft:#3a5b55;
+
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* Il degradé: la firma grafica ricorrente */
+    --degrade:linear-gradient(135deg,#f4ead9 0%,#e7c089 28%,#d8a35c 52%,#c07b3a 74%,#9c5c26 100%);
+    --degrade-soft:linear-gradient(120deg,#fbf6ef 0%,#f6e6cf 55%,#eccfa3 100%);
+    --shadow:0 18px 50px -24px rgba(74,52,34,.45);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    font-weight:300;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:.2px}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  img{max-width:100%}
+
+  .wrap{width:min(1100px,92vw);margin-inline:auto}
+
+  /* ---- Accessibilità: focus visibili ---- */
+  a:focus-visible,button:focus-visible{
+    outline:3px solid var(--caramel-deep);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+  .skip{
+    position:absolute;left:-9999px;top:0;z-index:100;
+    background:var(--cocoa);color:#fff;padding:.7em 1.2em;border-radius:0 0 10px 0;
+  }
+  .skip:focus{left:0}
+
+  /* ---- Linea degradé ricorrente (divisore di brand) ---- */
+  .degrade-rule{height:4px;border:0;margin:0;background:var(--degrade);background-size:200% 100%}
+
+  .eyebrow{
+    font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--caramel-deep);font-weight:500;margin:0 0 1rem;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero{position:relative;isolation:isolate;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background:var(--degrade-soft);
+  }
+  /* aloni degradé diffusi sullo sfondo */
+  .hero::after{
+    content:"";position:absolute;z-index:-1;inset:-20% -10% auto auto;
+    width:70vw;height:70vw;max-width:760px;max-height:760px;border-radius:50%;
+    background:radial-gradient(circle at 60% 40%,rgba(216,163,92,.55),rgba(216,163,92,0) 62%);
+    filter:blur(6px);
+  }
+  .hero-grid{
+    display:grid;gap:2.5rem;align-items:center;
+    grid-template-columns:1fr;
+    padding:clamp(2rem,6vw,5rem) 0 clamp(2.5rem,7vw,5.5rem);
+  }
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding-top:1.6rem;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.35rem}
+  .brand .mark{
+    width:38px;height:38px;border-radius:50%;background:var(--degrade);
+    display:grid;place-items:center;color:#fff;font-weight:600;font-size:1rem;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
+  }
+  .topbar .place{font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+
+  .hero-copy h1{
+    font-size:clamp(2.7rem,9vw,5.2rem);
+    margin:.2em 0 .25em;
+    color:var(--cocoa);
+  }
+  .hero-copy h1 .grad{
+    background:var(--degrade);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-style:italic;
+  }
+  .lead{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--muted);max-width:46ch;margin-bottom:1.8rem}
+
+  .rating{
+    display:inline-flex;align-items:center;gap:.65rem;flex-wrap:wrap;
+    background:var(--white);border:1px solid var(--line);
+    padding:.55rem 1rem;border-radius:999px;margin-bottom:2rem;
+    box-shadow:0 6px 20px -14px rgba(74,52,34,.5);
+  }
+  .rating .stars{color:var(--caramel);letter-spacing:.12em;font-size:1rem}
+  .rating .num{font-weight:500;color:var(--ink)}
+  .rating .src{font-size:.82rem;color:var(--muted)}
+
+  .cta-row{display:flex;gap:.9rem;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-family:var(--sans);font-weight:400;font-size:1rem;letter-spacing:.02em;
+    padding:.95rem 1.6rem;border-radius:999px;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .btn .ic{font-size:1.05em;line-height:1}
+  .btn-primary{background:var(--degrade);color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 48px -20px rgba(156,92,38,.7)}
+  .btn-ghost{background:var(--white);color:var(--cocoa);border-color:var(--line)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--caramel)}
+  .btn-sm{padding:.62rem 1.15rem;font-size:.92rem}
+
+  /* ===================== HEADER STICKY ===================== */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,246,239,.82);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .site-header .brand{font-size:1.2rem}
+  .site-header .brand .mark{width:32px;height:32px;font-size:.9rem}
+
+  /* Placeholder foto — risolto in CSS, niente immagini esterne */
+  .photo{
+    position:relative;border-radius:22px;overflow:hidden;
+    box-shadow:var(--shadow);
+    background:var(--degrade);
+    display:grid;place-items:center;text-align:center;color:#fff;
+    min-height:340px;
+  }
+  .photo::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 22% 18%,rgba(255,255,255,.35),transparent 40%),
+      repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px);
+    mix-blend-mode:screen;
+  }
+  /* Placeholder "gancio": gradiente brand + icona + "La tua foto qui" */
+  .ph-inner{
+    position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.55rem;
+    padding:1.4rem 1.7rem;border-radius:16px;
+    background:rgba(74,52,34,.34);border:1.5px dashed rgba(255,255,255,.6);
+    backdrop-filter:blur(3px);text-align:center;max-width:84%;
+  }
+  .ph-ic{width:40px;height:40px;color:#fff;opacity:.96}
+  .ph-title{font-family:var(--sans);font-weight:500;font-size:1.08rem;color:#fff;letter-spacing:.01em}
+  .ph-sub{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .hero .photo{min-height:clamp(320px,52vw,460px)}
+
+  /* ===================== SECTION BASE ===================== */
+  main section{padding:clamp(3.2rem,8vw,6rem) 0}
+  .sec-head{max-width:60ch;margin-bottom:2.6rem}
+  .sec-head h2{font-size:clamp(2rem,5.5vw,3.1rem);color:var(--cocoa)}
+  .sec-head p{color:var(--muted);font-size:1.06rem;margin-top:.6rem}
+
+  /* ===================== SERVIZI ===================== */
+  .services{background:
+    linear-gradient(180deg,var(--cream) 0%,var(--cream-deep) 100%);}
+  .cards{display:grid;gap:1.2rem;grid-template-columns:1fr}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:18px;
+    padding:1.8rem 1.7rem;position:relative;overflow:hidden;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  /* accento degradé su ogni card */
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--degrade);
+  }
+  .card .ix{
+    width:46px;height:46px;border-radius:13px;background:var(--degrade-soft);
+    border:1px solid var(--line);display:grid;place-items:center;margin-bottom:1.1rem;
+    font-size:1.4rem;
+  }
+  .card h3{font-size:1.5rem;color:var(--cocoa);margin-bottom:.4rem}
+  .card p{color:var(--muted);font-size:.97rem;margin:0}
+
+  /* ===================== CHI SIAMO ===================== */
+  .about{background:linear-gradient(160deg,var(--accent) 0%,var(--accent-deep) 100%);color:#eaf1ef;position:relative;overflow:hidden}
+  .about::before{
+    content:"";position:absolute;inset:auto auto -30% -10%;
+    width:60vw;height:60vw;max-width:620px;max-height:620px;border-radius:50%;
+    background:radial-gradient(circle,rgba(216,163,92,.42),transparent 60%);
+  }
+  .about-grid{display:grid;gap:2.5rem;grid-template-columns:1fr;align-items:center;position:relative}
+  .about .eyebrow{color:var(--honey)}
+  .about h2{color:#fff;font-size:clamp(2rem,5.5vw,3.1rem)}
+  .about p{color:#dbe7e3}
+  .about .photo{background:var(--degrade);min-height:300px}
+  .pillars{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+  .pill{
+    border:1px solid rgba(216,163,92,.45);color:var(--honey);
+    padding:.4rem .95rem;border-radius:999px;font-size:.85rem;letter-spacing:.04em;
+  }
+  .team-note{margin-top:1.6rem;font-family:var(--serif);font-style:italic;font-size:1.35rem;color:#fff}
+
+  /* ===================== ORARI ===================== */
+  .hours-grid{display:grid;gap:2rem;grid-template-columns:1fr}
+  table.hours{width:100%;border-collapse:collapse;font-size:1rem}
+  table.hours caption{text-align:left;font-family:var(--serif);font-size:1.4rem;color:var(--cocoa);margin-bottom:.8rem}
+  table.hours th,table.hours td{padding:.85rem .4rem;text-align:left;border-bottom:1px solid var(--line)}
+  table.hours th{font-weight:500;color:var(--ink);white-space:nowrap}
+  table.hours td{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  table.hours tr.today th,table.hours tr.today td{color:var(--caramel-deep);font-weight:500}
+  table.hours tr.today{background:var(--degrade-soft)}
+  table.hours tr.closed td{color:#b09c8a;font-style:italic}
+  .today-tag{
+    display:inline-block;margin-left:.55rem;font-family:var(--sans);font-size:.62rem;
+    letter-spacing:.14em;text-transform:uppercase;vertical-align:middle;
+    background:var(--degrade);color:#fff;padding:.15rem .5rem;border-radius:999px;
+  }
+  .hours-aside{
+    background:var(--degrade);color:#fff;border-radius:20px;padding:2rem;
+    box-shadow:var(--shadow);align-self:start;
+  }
+  .hours-aside h3{color:#fff;font-size:1.7rem;margin-bottom:.5rem}
+  .hours-aside p{color:rgba(255,255,255,.92);font-size:.97rem}
+  .hours-aside .btn{margin-top:1rem;background:var(--white);color:var(--cocoa)}
+
+  /* ===================== DOVE SIAMO ===================== */
+  .place-sec{background:var(--cream-deep)}
+  .place-grid{display:grid;gap:2rem;grid-template-columns:1fr;align-items:stretch}
+  .map-ph{
+    border-radius:20px;min-height:300px;overflow:hidden;position:relative;
+    background:var(--degrade);box-shadow:var(--shadow);
+    display:grid;place-items:center;color:#fff;
+  }
+  .map-ph::after{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 46px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 46px);
+  }
+  .map-ph .pin{position:relative;z-index:1;text-align:center}
+  .map-ph .pin .dot{
+    width:18px;height:18px;border-radius:50%;background:#fff;margin:0 auto .6rem;
+    box-shadow:0 0 0 8px rgba(255,255,255,.3);
+  }
+  .map-ph .pin span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+  .place-card{
+    background:var(--white);border:1px solid var(--line);border-radius:20px;padding:2rem;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .place-card h3{font-size:1.8rem;color:var(--cocoa);margin-bottom:.3rem}
+  .place-card address{font-style:normal;color:var(--muted);font-size:1.05rem;margin-bottom:1.4rem}
+
+  /* ===================== CONTATTI ===================== */
+  .contact{position:relative;overflow:hidden;text-align:center}
+  .contact::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--degrade-soft)}
+  .contact .wrap{max-width:680px}
+  .contact h2{font-size:clamp(2.1rem,6vw,3.4rem);color:var(--cocoa)}
+  .contact p{color:var(--muted);font-size:1.1rem;margin-bottom:1rem}
+  .contact .phone-big{
+    font-family:var(--serif);font-size:clamp(2rem,8vw,3rem);color:var(--caramel-deep);
+    text-decoration:none;display:inline-block;margin:.4rem 0 1.4rem;
+  }
+  .contact .phone-big:hover{color:var(--cocoa)}
+  .contact .cta-row{justify-content:center}
+  .contact address{font-style:normal;color:var(--muted);margin-top:1.6rem;font-size:.98rem}
+
+  /* ===================== FOOTER ===================== */
+  footer{background:var(--cocoa);color:#d9c7b2;padding:2.6rem 0 2rem;text-align:center}
+  footer .brand{justify-content:center;color:#fff;margin-bottom:.8rem}
+  footer .f-links{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0 1.2rem;font-size:.9rem}
+  footer a{color:#e6d4bd;text-decoration:none}
+  footer a:hover{color:#fff;text-decoration:underline}
+  footer .small{font-size:.78rem;color:#a08c76;margin-top:.8rem}
+  .credit{font-size:.72rem;color:#8c785f;margin-top:.6rem;letter-spacing:.05em}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media(min-width:760px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .hours-grid{grid-template-columns:1.4fr 1fr}
+    .place-grid{grid-template-columns:1.1fr 1fr}
+  }
+  @media(min-width:960px){
+    .hero-grid{grid-template-columns:1.1fr .9fr}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .about-grid{grid-template-columns:.9fr 1.1fr}
+  }
+
+  /* ===================== MOTION =====================
+     Progressive enhancement: lo stato nascosto si applica SOLO con JS attivo
+     (html.js). Senza JS la pagina è completa e visibile di default. */
+  @media(prefers-reduced-motion:no-preference){
+    .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .js .reveal.in{opacity:1;transform:none}
+    .degrade-rule{animation:slide 9s linear infinite}
+    @keyframes slide{to{background-position:200% 0}}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Salta al contenuto</a>
+
+<!-- ===================== HEADER STICKY ===================== -->
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <div class="brand"><span class="mark" aria-hidden="true">E</span> Enza Hairstylist</div>
+    <a class="btn btn-primary btn-sm" href="tel:+39038492655"><span class="ic" aria-hidden="true">✆</span> Chiama</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Parrucchiere · Mortara (PV)</p>
+        <h1>Il colore che <span class="grad">sfuma</span> con naturalezza</h1>
+        <p class="lead">Centro Degradé Joelle: una tecnica di colore graduale, luminosa e su misura, curata da un team che conosce i suoi capelli da anni.</p>
+
+        <div class="rating" aria-label="Valutazione Google: 5.0 stelle su 5, basata su 40 recensioni">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="num">5.0</span>
+          <span class="src">su Google · 40 recensioni</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+39038492655"><span class="ic" aria-hidden="true">✆</span> Chiama 0384 92655</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Corso%20Giuseppe%20Mazzini%2015%2C%2027036%20Mortara%20PV" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">➜</span> Come arrivare</a>
+        </div>
+      </div>
+
+      <div class="photo" role="img" aria-label="La tua foto qui — foto del salone Enza Hairstylist da inserire">
+        <div class="ph-inner">
+          <svg class="ph-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.3-1.8h7.4L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.3"/></svg>
+          <span class="ph-title">La tua foto qui</span>
+          <span class="ph-sub">Foto del salone</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="degrade-rule" aria-hidden="true">
+
+<main id="main">
+
+  <!-- ===================== SERVIZI ===================== -->
+  <section class="services" aria-labelledby="serv-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">I nostri servizi</p>
+        <h2 id="serv-title">Cura, colore e stile su misura</h2>
+        <p>Ogni servizio nasce dall'ascolto: studiamo viso, capello e desiderio per un risultato che sembra naturale ma è pensato per lei.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="ix" aria-hidden="true">✦</div>
+          <h3>Degradé Joelle</h3>
+          <p>Il colore sfumato che ci rappresenta: schiariture morbide e luminose, senza stacchi netti, per una crescita sempre elegante.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ix" aria-hidden="true">✂</div>
+          <h3>Taglio &amp; piega</h3>
+          <p>Tagli studiati sulla forma del viso e pieghe che valorizzano il movimento naturale dei capelli.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ix" aria-hidden="true">❀</div>
+          <h3>Acconciature da sposa</h3>
+          <p>Per il giorno più importante: prova dedicata e un look curato in ogni dettaglio, dalla mattina fino a sera.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ix" aria-hidden="true">☼</div>
+          <h3>Trattamenti capello</h3>
+          <p>Rituali di cura e nutrimento per ridare forza, lucentezza e morbidezza, prima e dopo il colore.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ix" aria-hidden="true">◐</div>
+          <h3>Colore &amp; riflessi</h3>
+          <p>Tonalità calde e personalizzate, dai più naturali ai più decisi, sempre rispettando la salute del capello.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ix" aria-hidden="true">♦</div>
+          <h3>Consulenza di stile</h3>
+          <p>Un consiglio onesto su colore e taglio più adatti a lei, per scelte che durano nel tempo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="degrade-rule" aria-hidden="true">
+
+  <!-- ===================== CHI SIAMO ===================== -->
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="photo" role="img" aria-label="La tua foto qui — foto del team Enza, Simona e Olga da inserire">
+          <div class="ph-inner">
+            <svg class="ph-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.3-1.8h7.4L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.3"/></svg>
+            <span class="ph-title">La tua foto qui</span>
+            <span class="ph-sub">Foto del team</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Chi siamo</p>
+          <h2 id="about-title">Un team storico, una clientela di famiglia</h2>
+          <p>Enza Hairstylist è un punto di riferimento a Mortara da anni. La nostra forza è la continuità: <strong>Enza, Simona e Olga</strong> lavorano insieme da tempo e conoscono le abitudini e i desideri di ogni cliente.</p>
+          <p>Come Centro Degradé Joelle abbiamo fatto del colore sfumato la nostra firma: un metodo che valorizza la naturalezza, accompagnato da un'accoglienza calda e senza fretta.</p>
+          <div class="pillars">
+            <span class="pill">Centro Degradé Joelle</span>
+            <span class="pill">Acconciature da sposa</span>
+            <span class="pill">Team storico</span>
+            <span class="pill">Clientela fedele</span>
+          </div>
+          <p class="team-note">"La cura di sempre, il colore che vi somiglia."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="degrade-rule" aria-hidden="true">
+
+  <!-- ===================== ORARI ===================== -->
+  <section aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Quando trovarci</p>
+        <h2 id="hours-title">Orari di apertura</h2>
+      </div>
+      <div class="hours-grid">
+        <table class="hours reveal">
+          <caption>La settimana in salone</caption>
+          <tbody>
+            <tr><th scope="row">Lunedì</th><td>Chiuso</td></tr>
+            <tr><th scope="row">Martedì</th><td>9–12 · 14–19</td></tr>
+            <tr><th scope="row">Mercoledì</th><td>12–20</td></tr>
+            <tr><th scope="row">Giovedì</th><td>9–12 · 14–19</td></tr>
+            <tr><th scope="row">Venerdì</th><td>8:30–19</td></tr>
+            <tr><th scope="row">Sabato</th><td>8:30–17:30</td></tr>
+            <tr class="closed"><th scope="row">Domenica</th><td>Chiuso</td></tr>
+          </tbody>
+        </table>
+        <aside class="hours-aside reveal">
+          <h3>Prenoti il suo appuntamento</h3>
+          <p>Le consigliamo di chiamare per trovare il momento più adatto, soprattutto per colore e acconciature da sposa.</p>
+          <a class="btn" href="tel:+39038492655"><span class="ic" aria-hidden="true">✆</span> Chiama ora</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <hr class="degrade-rule" aria-hidden="true">
+
+  <!-- ===================== DOVE SIAMO ===================== -->
+  <section class="place-sec" aria-labelledby="place-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Dove siamo</p>
+        <h2 id="place-title">Nel cuore di Mortara</h2>
+        <p>In Corso Giuseppe Mazzini, comodo da raggiungere a piedi dal centro.</p>
+      </div>
+      <div class="place-grid">
+        <div class="map-ph reveal" role="img" aria-label="Mappa stilizzata della posizione del salone — da inserire">
+          <div class="pin"><span class="dot" aria-hidden="true"></span><span>Corso G. Mazzini 15</span></div>
+        </div>
+        <div class="place-card reveal">
+          <h3>Enza Hairstylist</h3>
+          <address>Corso Giuseppe Mazzini 15<br>27036 Mortara (PV)</address>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Corso%20Giuseppe%20Mazzini%2015%2C%2027036%20Mortara%20PV" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">➜</span> Come arrivare</a>
+            <a class="btn btn-ghost" href="tel:+39038492655"><span class="ic" aria-hidden="true">✆</span> 0384 92655</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="degrade-rule" aria-hidden="true">
+
+  <!-- ===================== CONTATTI ===================== -->
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">Contatti</p>
+      <h2 id="contact-title">Parliamone insieme</h2>
+      <p>Chiami per un consiglio o per fissare il suo appuntamento.</p>
+      <a class="phone-big" href="tel:+39038492655">0384 92655</a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:+39038492655"><span class="ic" aria-hidden="true">✆</span> Chiama il salone</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Corso%20Giuseppe%20Mazzini%2015%2C%2027036%20Mortara%20PV" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">➜</span> Come arrivare</a>
+      </div>
+      <address>Corso Giuseppe Mazzini 15, 27036 Mortara (PV) · 5.0★ su Google · 40 recensioni</address>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">E</span> Enza Hairstylist</div>
+    <div class="f-links">
+      <a href="tel:+39038492655">0384 92655</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Corso%20Giuseppe%20Mazzini%2015%2C%2027036%20Mortara%20PV" target="_blank" rel="noopener">Come arrivare</a>
+    </div>
+    <p class="small">Corso Giuseppe Mazzini 15, 27036 Mortara (PV) · Centro Degradé Joelle</p>
+    <!-- NOTA ANTEPRIMA — inizio (rimovibile) -->
+    <p class="credit">Anteprima realizzata da SC Web</p>
+    <!-- NOTA ANTEPRIMA — fine -->
+  </div>
+</footer>
+
+<script>
+  /* Reveal allo scroll — disattivato se l'utente preferisce ridurre il movimento */
+  (function(){
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if(rm || !('IntersectionObserver' in window)){
+      els.forEach(function(e){e.classList.add('in')});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.14});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
