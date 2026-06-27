@@ -343,6 +343,18 @@
   .toolfx-cap{display:flex;align-items:center;gap:.55rem;margin-top:.8rem;font-size:.85rem;color:var(--caramel-deep);font-weight:500;letter-spacing:.02em}
   .toolfx-cap .dot{width:9px;height:9px;border-radius:50%;background:var(--degrade)}
   @media(min-width:820px){.toolfx-grid{grid-template-columns:1.05fr 1.1fr;gap:3rem}}
+
+  /* ===================== HERO VIDEO (protagonista) ===================== */
+  .hero-media{position:relative;border-radius:24px;overflow:hidden;padding:10px;
+    background:var(--degrade);box-shadow:var(--shadow);border:1px solid var(--line);
+    will-change:transform;transform:translate3d(0,0,0)}
+  .hero-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--cream-deep)}
+  .hero-media::after{content:"";position:absolute;inset:10px;border-radius:16px;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);
+    background:radial-gradient(120% 80% at 50% 0%,transparent 62%,rgba(74,52,34,.12))}
+  .hero-media-cap{position:absolute;left:18px;bottom:16px;z-index:1;font-family:var(--sans);
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+    background:rgba(74,52,34,.42);padding:.4rem .8rem;border-radius:999px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 </style>
 </head>
 <body>
@@ -377,12 +389,11 @@
         </div>
       </div>
 
-      <div class="photo" role="img" aria-label="La tua foto qui — foto del salone Enza Hairstylist da inserire">
-        <div class="ph-inner">
-          <svg class="ph-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.3-1.8h7.4L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.3"/></svg>
-          <span class="ph-title">La tua foto qui</span>
-          <span class="ph-sub">Foto del salone</span>
-        </div>
+      <div class="hero-media" id="heroMedia">
+        <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="tools.jpg" aria-label="Forbici e pettine professionali che ruotano lentamente, toni caramello">
+          <source src="tools-scrub.mp4" type="video/mp4">
+        </video>
+        <span class="hero-media-cap" aria-hidden="true">Tecnica Degradé Joelle</span>
       </div>
     </div>
   </div>
@@ -433,25 +444,6 @@
           <p>Un consiglio onesto su colore e taglio più adatti a lei, per scelte che durano nel tempo.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <hr class="degrade-rule" aria-hidden="true">
-
-  <!-- ===================== DETTAGLIO VIDEO ===================== -->
-  <section class="toolfx" aria-labelledby="toolfx-title">
-    <div class="wrap toolfx-grid">
-      <div class="toolfx-copy reveal">
-        <p class="eyebrow">Il gesto, prima del colore</p>
-        <h2 id="toolfx-title">Mani esperte, strumenti curati</h2>
-        <p>Dietro ogni degradé c'è la precisione di sempre: forbici e pettine che seguono il movimento naturale del capello, con la calma di chi vi conosce da anni.</p>
-      </div>
-      <figure class="toolfx-media reveal">
-        <video muted loop playsinline preload="metadata" poster="tools.jpg" aria-label="Forbici e pettine professionali che ruotano lentamente, toni caramello">
-          <source src="tools.mp4" type="video/mp4">
-        </video>
-        <figcaption class="toolfx-cap"><span class="dot" aria-hidden="true"></span> Tecnica Degradé Joelle · cura in ogni dettaglio</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -577,9 +569,53 @@
 </footer>
 
 <script>
-  /* Reveal allo scroll — disattivato se l'utente preferisce ridurre il movimento */
   (function(){
     var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hero = document.getElementById('heroVideo');
+    var heroMedia = document.getElementById('heroMedia');
+
+    /* --- HERO VIDEO protagonista: IBRIDO scrub+loop ---
+       Fermo/idle: il video gira in loop (autoplay).
+       Durante lo scroll: la rotazione è agganciata alla posizione (scrubbing,
+       video all-intra → seek fluido anche su mobile, ~9ms misurati a 390px).
+       reduced-motion: niente autoplay/scrub, resta il poster (paracadute). */
+    var heroDur = 0, scrubbing = false, idleTimer = null;
+    if(hero){
+      hero.addEventListener('loadedmetadata', function(){ heroDur = hero.duration || 0; });
+      if(rm){
+        hero.removeAttribute('autoplay'); hero.pause();
+      } else {
+        var pr = hero.play(); if(pr && pr.catch) pr.catch(function(){}); /* play() esplicito (idle loop) */
+      }
+    }
+    if(!rm && heroMedia){
+      var ticking = false;
+      function onScroll(){
+        if(ticking) return; ticking = true;
+        requestAnimationFrame(function(){
+          var y = window.pageYOffset || document.documentElement.scrollTop;
+          /* parallasse leggera, GPU-friendly */
+          var shift = Math.min(y * 0.18, 90);
+          var sc = Math.max(1 - y/4200, 0.92);
+          heroMedia.style.transform = 'translate3d(0,'+shift+'px,0) scale('+sc+')';
+          /* scrub agganciato allo scroll dentro l'altezza dell'hero */
+          if(hero && heroDur){
+            if(!scrubbing){ scrubbing = true; hero.pause(); }
+            var hp = Math.min(1, Math.max(0, y / (window.innerHeight*0.92)));
+            try{ hero.currentTime = hp * Math.max(0, heroDur - 0.05); }catch(e){}
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(function(){          /* fermo lo scroll → riprende il loop */
+              scrubbing = false; var p2 = hero.play(); if(p2 && p2.catch) p2.catch(function(){});
+            }, 480);
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    }
+
+    /* --- Reveal allo scroll (concept degradé: blur→fuoco) --- */
     var els = document.querySelectorAll('.reveal');
     if(rm || !('IntersectionObserver' in window)){
       els.forEach(function(e){e.classList.add('in')});
@@ -591,17 +627,6 @@
       });
     },{threshold:.14});
     els.forEach(function(e){io.observe(e)});
-
-    /* Video: play solo quando visibile (lazy, leggero su mobile) */
-    var vids = document.querySelectorAll('.toolfx-media video');
-    var vio = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        var v = en.target;
-        if(en.isIntersecting){var p=v.play(); if(p&&p.catch) p.catch(function(){});}
-        else { v.pause(); }
-      });
-    },{threshold:.35});
-    vids.forEach(function(v){vio.observe(v)});
   })();
 </script>
 </body>
